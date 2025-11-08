@@ -1,0 +1,85 @@
+      :root {
+        --width: 520px;
+        --height: 360px;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: system-ui, sans-serif;
+      }
+
+
+    .stage {
+      width: var(--width);
+      height: var(--height);
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .pillow {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      clip-path: polygon(
+        179px 342px, 177px 342px, 174px 340px, 173px 339px,
+        172px 336px, 168px 330px, 166px 325px, 148px 253px,
+        142px 222px, 141px 217px, 141px 205px, 195px 40px,
+        198px 34px, 199px 32px, 205px 26px, 207px 25px,
+        212px 22px, 216px 20px, 224px 18px, 228px 17px,
+        234px 16px, 246px 16px, 250px 17px, 255px 19px,
+        258px 21px, 263px 26px, 441px 239px, 442px 240px,
+        449px 257px, 449px 265px, 439px 279px, 354px 356px,
+        219px 356px
+      );
+    }
+
+    .pillow::before {
+      content: '';
+      position: absolute;
+      inset: -30px;
+      background: 
+        radial-gradient(ellipse 60% 50% at 40% 30%, rgba(255,255,255,0.8), transparent 60%),
+        radial-gradient(ellipse 50% 60% at 65% 65%, rgba(180,190,255,0.4), transparent 55%),
+        linear-gradient(145deg, #f0f4fb 0%, #d5ddf0 40%, #b8c5e0 100%);
+      clip-path: inherit;
+      box-shadow:
+        0 50px 100px rgba(0,0,0,0.35),
+        0 20px 40px rgba(0,0,0,0.25),
+        inset 0 5px 30px rgba(255,255,255,0.5),
+        inset 0 -10px 35px rgba(0,0,30,0.2);
+      transform: translateZ(-25px) scale(1.08);
+      filter: blur(1px);
+    }
+
+    .product {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      object-fit: contain;
+      object-position: center;
+      clip-path: inherit;
+      transform: translateZ(8px);
+      filter: 
+        drop-shadow(0 12px 24px rgba(0,0,0,0.3))
+        drop-shadow(0 4px 8px rgba(0,0,0,0.2))
+        drop-shadow(2px 2px 4px rgba(0,0,0,0.15));
+    }
+
+    .pillow::after {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: 
+        radial-gradient(ellipse 45% 40% at 35% 28%, rgba(255,255,255,0.4), transparent 50%),
+        radial-gradient(ellipse 40% 45% at 60% 70%, rgba(0,0,50,0.12), transparent 55%);
+      clip-path: inherit;
+      transform: translateZ(15px) scale(1.02);
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
